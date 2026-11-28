@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Haptic-Learn</title>
+<link rel="icon" href="assets/logo-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Principal">
+<a class="logo" href="#topo"><span class="logo-ico" role="img" aria-label=""></span>Haptic-Learn</a>
+<ul><li><a href="#problema">Problema</a></li><li><a href="#como">Como funciona</a></li><li><a href="#simulador">Simulador</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#dispositivo">Dispositivo</a></li><li><a href="#roadmap">Roadmap</a></li></ul>
+</nav>
+
+<header class="hero" id="topo">
+<div class="top"><span class="label">E se fosse possível</span><span class="label script">“ouvir” através do toque?</span></div>
+<h1 class="logo-ext" role="img" aria-label="Haptic Learn"></h1>
+<p class="lead">Um dispositivo háptico que transforma a fala em vibração na palma da mão e destaca a sílaba tônica nas pontas dos dedos. Feito para apoiar o ensino de Língua Portuguesa a estudantes surdos.</p>
+<div class="btns"><a class="btn" href="#simulador">Experimentar o simulador</a><a class="btn alt" href="#como">Entender o projeto</a></div>
+</header>
+
+<section id="problema">
+<div class="sec-head"><span class="eyebrow">O problema</span><h2>A escrita não mostra a <span class="script">musicalidade</span> da fala.</h2><p>Quem aprende português lendo, sem ouvir, não percebe entonação, ritmo nem qual sílaba tem a força da palavra. É por isso que “café” e “cafe” soam tão diferentes e levam acento.</p></div>
+<div class="grid">
+<div class="card"><span class="big">~5%</span><p>da população brasileira tem algum grau de deficiência auditiva (IBGE, citado no projeto).</p></div>
+<div class="card sky"><span class="big">L1 ≠ L2</span><p>Libras tem estrutura própria. O português escrito é segunda língua e traz desafios de alfabetização.</p></div>
+<div class="card mint"><span class="big">milhares de US$</span><p>É o preço de coletes hápticos de ponta. Inviável para a escola pública brasileira.</p></div>
+<div class="card"><span class="big">R$ 107–189</span><p>É a estimativa de custo do nosso protótipo por unidade, com componentes acessíveis.</p></div>
+</div>
+</section>
+
+<section id="como">
+<div class="band">
+<div class="sec-head"><span class="eyebrow">Como funciona</span><h2>Do som ao <span class="script">toque</span> em tempo real.</h2><p>Inspirado no método Tadoma, em que a mão sente a vibração da garganta de quem fala. Aqui, um microfone e um ESP32-S3 fazem esse papel, sem celular, computador ou internet.</p></div>
+<div class="grid">
+<div class="card"><h3>Palma da mão</h3><p>Representa o fluxo geral da fala: intensidade, energia e ritmo ao longo do tempo.</p></div>
+<div class="card sky"><h3>Pontas dos dedos</h3><p>Dão um estímulo diferente só na sílaba tônica, a que recebe maior proeminência na palavra.</p></div>
+<div class="card mint"><h3>Dois caminhos de áudio</h3><p>Um áudio filtrado de 75 a 500 Hz vira vibração. O áudio original segue inteiro para a transcrição.</p></div>
+</div>
+<div class="flow" aria-label="Fluxo do sinal"><span>Fala</span><i>→</i><span>Microfone INMP441</span><i>→</i><span>Filtro 75–500 Hz</span><i>→</i><span>pYIN (F0)</span><i>→</i><span>Parâmetros</span><i>→</i><span>Motores ERM</span><i>→</i><span>Tato</span></div>
+</div>
+</section>
+<section id="simulador">
+<div class="sec-head"><span class="eyebrow">Simulador</span><h2>Sinta a palavra <span class="script">vibrar</span>.</h2><p>Escolha uma palavra. A palma pulsa a cada sílaba e os dedos acendem só na tônica. Veja o desenho do estímulo na tela, ou ative o som para ouvir a vibração como tom.</p></div>
+<div class="band sim">
+<div class="controls">
+<div class="chips" id="words" role="group" aria-label="Palavras"></div>
+<div class="syl" id="syl" aria-live="polite"></div>
+<p class="legend" id="kind"></p>
+<div class="row"><button class="btn" id="play" type="button">▶ Reproduzir</button>
+<label class="row" for="spd"><span>Velocidade</span><input id="spd" type="range" min="1" max="3" step="1" value="2"></label>
+<label class="row" for="snd"><input id="snd" type="checkbox"><span>Som da vibração</span></label></div>
+</div>
+<svg class="hand" id="hand" viewBox="0 0 400 420" role="img" aria-label="Mão com cinco zonas de vibração: palma e quatro dedos">
+<g id="fingers"></g>
+<g id="palm"><rect class="pad" x="60" y="190" width="280" height="200" rx="90"/><circle class="ring" id="r-palm" cx="200" cy="290" r="60" stroke-width="4"/><circle class="core" id="c-palm" cx="200" cy="290" r="14"/></g>
+<text x="200" y="412" text-anchor="middle" font-size="14" fill="#5d3fa8" font-family="DM Sans,sans-serif">palma = fluxo · dedos = tônica</text>
+</svg>
+</div>
+</section>
+
+<section id="quiz">
+<div class="sec-head"><span class="eyebrow">Quiz</span><h2>Onde está a <span class="script">tônica</span>?</h2><p>Um treino parecido com o que o app do projeto poderá oferecer no futuro. Toque na sílaba mais forte.</p></div>
+<div class="band quiz">
+<div class="eyebrow" id="qn"></div><div class="q" id="qq"></div><div class="opts" id="qo"></div><div class="fb" id="qf" aria-live="polite"></div>
+<div class="btns"><button class="btn" id="qnext" type="button" hidden>Próxima</button></div>
+</div>
+</section>
+
+<section id="dispositivo">
+<div class="sec-head"><span class="eyebrow">O dispositivo</span><h2>Uma carcaça de mouse, feita para a <span class="script">mão</span>.</h2><p>Impressa em 3D, com dois compartimentos isolados para a vibração da palma não se misturar com a dos dedos.</p></div>
+<div class="grid">
+<div class="card"><h3>Carcaça</h3><p>Formato anatômico em PLA, tampa removível presa por parafusos e espuma EVA ou silicone para isolar os motores.</p></div>
+<div class="card sky"><h3>Alimentação</h3><p>Placa solar, TP4056, bateria 18650 e conversor MT3608 para 5 V, com chave liga/desliga.</p></div>
+<div class="card mint"><h3>Meta de latência</h3><p>Menos de 30 ms entre captar o som e iniciar a vibração, a ser medido no protótipo.</p></div>
+</div>
+<div class="band" style="margin-top:16px"><div class="scroll"><table><thead><tr><th>Componente</th><th>Função</th></tr></thead><tbody>
+<tr><td>ESP32-S3</td><td>Dois núcleos: captura e filtro no núcleo 0, pYIN e vibração no núcleo 1</td></tr>
+<tr><td>Microfone INMP441</td><td>MEMS digital, comunica por I²S</td></tr>
+<tr><td>Motores ERM + BC547</td><td>Estímulo tátil, com transistor e diodo flyback</td></tr>
+<tr><td>Placa solar + TP4056</td><td>Recarga autônoma e sustentável</td></tr></tbody></table></div></div>
+</section>
+
+<section id="roadmap">
+<div class="sec-head"><span class="eyebrow">Roadmap</span><h2>Onde estamos e <span class="script">para onde</span> vamos.</h2></div>
+<div class="time">
+<div class="ph now"><span class="tag">Em andamento</span><h3>1. Protótipo autônomo</h3><p>Hardware, captação, processamento e vibração.</p></div>
+<div class="ph"><span class="tag">Próximo</span><h3>2. Validação técnica</h3><p>Precisão, latência e estabilidade.</p></div>
+<div class="ph"><span class="tag">Depois</span><h3>3. Testes de percepção</h3><p>Diferenciação dos padrões vibratórios.</p></div>
+<div class="ph"><span class="tag">Depois</span><h3>4. Público-alvo</h3><p>Estudos éticos com pessoas surdas.</p></div>
+<div class="ph"><span class="tag">Futuro</span><h3>5. Aplicativo</h3><p>Modos Aula, Leitura e Exercícios, com gamificação.</p></div>
+<div class="ph"><span class="tag">Futuro</span><h3>6. Validação educacional</h3><p>Uso como apoio ao ensino do português.</p></div>
+</div>
+</section>
+
+<section>
+<div class="sec-head"><span class="eyebrow">Equipe</span><h2>Quem <span class="script">faz</span>.</h2></div>
+<div class="team"><div>Julia Silva de Souza</div><div>Maria Eduarda Alcântara dos Santos</div><div>Vitória Brenda de Almeida</div><div>Samira Carvalho Toledo</div></div>
+<div class="btns"><a class="btn" href="https://www.instagram.com/dev4school" rel="noopener">Siga @dev4school</a></div>
+</section>
+
+<footer><strong>Base científica</strong>
+<ul><li>de Cheveigné e Kawahara (2002). YIN, a fundamental frequency estimator. JASA.</li><li>Merabet e Pascual-Leone (2010). Neural reorganization following sensory loss. Nature Reviews Neuroscience.</li><li>Novich e Eagleman (2015). Using space and time to encode vibrotactile information. PLoS ONE.</li><li>Brasil, MEC (2018). Base Nacional Comum Curricular.</li></ul>
+<p>Este site é uma demonstração. Ele não se conecta ao protótipo físico.</p></footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
